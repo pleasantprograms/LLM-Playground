@@ -35,8 +35,8 @@ elif page == "Embedding Lab":
     render_embedding_lab()
 
 elif page == "Generation Lab":
-    st.header("Generation Lab")
-    st.info("Coming soon!")
+    from modules.generation import render_generation_lab
+    render_generation_lab()
 
 elif page == "Reliability Lab":
     st.header("Reliability Lab")
