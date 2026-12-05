@@ -31,8 +31,8 @@ if page == "Tokenizer Lab":
     render_tokenizer_lab()
 
 elif page == "Embedding Lab":
-    st.header("Embedding Lab")
-    st.info("Coming soon!")
+    from modules.embeddings import render_embedding_lab
+    render_embedding_lab()
 
 elif page == "Generation Lab":
     st.header("Generation Lab")
