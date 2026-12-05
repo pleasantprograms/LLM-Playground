@@ -108,11 +108,6 @@ The weather is pleasant today."""
         st.divider()
         st.subheader("Semantic Similarity Matrix")
 
-        similarity_df = pd.DataFrame(
-            similarity_matrix,
-            index=[f"S{i+1}" for i in range(len(sentences))],
-            columns=[f"S{i+1}" for i in range(len(sentences))]
-        )
 
         fig = px.imshow(
             similarity_matrix,
