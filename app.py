@@ -8,6 +8,42 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown(
+    """
+    <style>
+        /* Sidebar width */
+        [data-testid="stSidebar"] {
+            min-width: 300px;
+            max-width: 300px;
+        }
+
+        /* Navigation heading */
+        [data-testid="stSidebar"] h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* Explore label */
+        [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Navigation options */
+        [data-testid="stSidebar"] [data-testid="stRadio"] label p {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* More space between navigation options */
+        [data-testid="stSidebar"] [data-testid="stRadio"] {
+            gap: 0.65rem;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
 st.title("🧠 LLM Playground")
 
 st.markdown(

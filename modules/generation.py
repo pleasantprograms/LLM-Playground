@@ -1,3 +1,4 @@
+
 import streamlit as st
 import torch
 
@@ -81,55 +82,62 @@ def render_generation_lab():
 
     tokenizer, model = load_generation_model()
 
-    st.subheader("Enter your prompt")
+    with st.form("generation_form"):
 
-    prompt = st.text_area(
-        "Prompt",
-        value="Artificial intelligence is transforming the way",
-        height=120
-    )
+        st.subheader("Enter your prompt")
 
-    st.subheader("Generation Settings")
-
-    strategy = st.selectbox(
-        "Decoding Strategy",
-        ["Greedy", "Sampling"]
-    )
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-
-        max_tokens = st.slider(
-            "Maximum New Tokens",
-            min_value=10,
-            max_value=150,
-            value=50
+        prompt = st.text_area(
+            "Prompt",
+            value="Artificial intelligence is transforming the way",
+            height=220
         )
 
-        temperature = st.slider(
-            "Temperature",
-            min_value=0.1,
-            max_value=2.0,
-            value=0.7,
-            step=0.1
+        st.subheader("Generation Settings")
+
+        strategy = st.selectbox(
+            "Decoding Strategy",
+            ["Greedy", "Sampling"]
         )
 
-    with col2:
+        col1, col2 = st.columns(2)
 
-        top_p = st.slider(
-            "Top-p",
-            min_value=0.1,
-            max_value=1.0,
-            value=0.9,
-            step=0.05
+        with col1:
+
+            max_tokens = st.slider(
+                "Maximum New Tokens",
+                min_value=10,
+                max_value=150,
+                value=50
+            )
+
+            temperature = st.slider(
+                "Temperature",
+                min_value=0.1,
+                max_value=2.0,
+                value=0.7,
+                step=0.1
+            )
+
+        with col2:
+
+            top_p = st.slider(
+                "Top-p",
+                min_value=0.1,
+                max_value=1.0,
+                value=0.9,
+                step=0.05
+            )
+
+            st.caption(
+                "Temperature and top-p apply only when Sampling is selected."
+            )
+
+        generate_button = st.form_submit_button(
+            "Generate Text",
+            type="primary"
         )
 
-        st.caption(
-            "Temperature and top-p apply only when Sampling is selected."
-        )
-
-    if st.button("Generate Text", type="primary"):
+    if generate_button:
 
         if not prompt.strip():
 

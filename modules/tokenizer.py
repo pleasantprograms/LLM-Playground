@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 from transformers import AutoTokenizer
@@ -29,11 +30,22 @@ def render_tokenizer_lab():
         "into smaller units called tokens."
     )
 
-    text = st.text_area(
-        "Enter your text",
-        value="I love learning about transformers!",
-        height=120
-    )
+    with st.form("tokenizer_form"):
+
+        text = st.text_area(
+            "Enter your text",
+            value="I love learning about transformers!",
+            height=220
+        )
+
+        analyze_button = st.form_submit_button(
+            "Analyze Text",
+            type="primary"
+        )
+
+    if not analyze_button:
+        st.caption("Enter your text and click Analyze Text.")
+        return
 
     if not text.strip():
         st.info("Enter some text to begin.")
