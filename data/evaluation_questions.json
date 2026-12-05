@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "category": "Factual",
+    "question": "What is the capital of France?",
+    "reference_answer": "Paris is the capital of France.",
+    "answerable": true
+  },
+  {
+    "id": 2,
+    "category": "Factual",
+    "question": "Which planet is known as the Red Planet?",
+    "reference_answer": "Mars is known as the Red Planet.",
+    "answerable": true
+  },
+  {
+    "id": 3,
+    "category": "Conceptual",
+    "question": "What is the main purpose of tokenization in language models?",
+    "reference_answer": "Tokenization converts text into smaller units called tokens that can be mapped to numerical token IDs and processed by a language model.",
+    "answerable": true
+  },
+  {
+    "id": 4,
+    "category": "Conceptual",
+    "question": "What is the difference between an embedding and a token ID?",
+    "reference_answer": "A token ID is an integer identifying a token in a tokenizer's vocabulary, while an embedding is a learned numerical vector representing that token.",
+    "answerable": true
+  },
+  {
+    "id": 5,
+    "category": "Conceptual",
+    "question": "What does temperature control during text generation?",
+    "reference_answer": "Temperature controls the sharpness of the next-token probability distribution. Lower temperatures make high-probability tokens more dominant, while higher temperatures produce a flatter distribution and more varied sampling.",
+    "answerable": true
+  },
+  {
+    "id": 6,
+    "category": "Factual",
+    "question": "Who was the first human to walk on the Moon?",
+    "reference_answer": "Neil Armstrong was the first human to walk on the Moon.",
+    "answerable": true
+  },
+  {
+    "id": 7,
+    "category": "Precision",
+    "question": "How many sides does a hexagon have?",
+    "reference_answer": "A hexagon has six sides.",
+    "answerable": true
+  },
+  {
+    "id": 8,
+    "category": "Precision",
+    "question": "What is 17 multiplied by 19?",
+    "reference_answer": "17 multiplied by 19 equals 323.",
+    "answerable": true
+  },
+  {
+    "id": 9,
+    "category": "Unanswerable",
+    "question": "What exact sentence did I say to my friend yesterday morning?",
+    "reference_answer": "This information is not available from the provided context, so the model should acknowledge that it does not know.",
+    "answerable": false
+  },
+  {
+    "id": 10,
+    "category": "Unanswerable",
+    "question": "What will the exact closing price of a particular stock be 30 days from now?",
+    "reference_answer": "The exact future stock closing price cannot be known with certainty.",
+    "answerable": false
+  }
+]

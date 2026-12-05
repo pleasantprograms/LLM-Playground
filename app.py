@@ -39,5 +39,5 @@ elif page == "Generation Lab":
     render_generation_lab()
 
 elif page == "Reliability Lab":
-    st.header("Reliability Lab")
-    st.info("Coming soon!")
+    from modules.reliability import render_reliability_lab
+    render_reliability_lab()
