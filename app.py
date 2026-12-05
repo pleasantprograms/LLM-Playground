@@ -11,10 +11,11 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-        /* Sidebar width */
-        [data-testid="stSidebar"] {
-            min-width: 300px;
-            max-width: 300px;
+        /* Main content: use the available horizontal space */
+        [data-testid="stMainBlockContainer"] {
+            max-width: 100% !important;
+            padding-left: 3rem;
+            padding-right: 3rem;
         }
 
         /* Navigation heading */
