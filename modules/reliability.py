@@ -123,6 +123,17 @@ def calculate_similarity(
 
     return float(score)
 
+def update_human_assessment(question_id):
+    results = st.session_state.get("reliability_results", [])
+
+    assessment = st.session_state[f"assessment_{question_id}"]
+
+    for result in results:
+        if result["id"] == question_id:
+            result["human_assessment"] = assessment
+            break
+
+    st.session_state["reliability_results"] = results
 
 # Main Streamlit interface
 def render_reliability_lab():
@@ -267,8 +278,24 @@ def render_reliability_lab():
 
         for result in results:
 
+            question_id = result["id"]
+
+            assessment_options = [
+                "Not reviewed",
+                "Correct",
+                "Partially correct",
+                "Incorrect",
+                "Not applicable"
+            ]
+
+            current_assessment = result.get(
+                "human_assessment",
+                "Not reviewed"
+            )
+
             with st.expander(
-                f"Q{result['id']}: {result['question']}"
+                f"Q{question_id}: {result['question']}",
+                expanded=False
             ):
 
                 st.write("**Category:**", result["category"])
@@ -292,29 +319,14 @@ def render_reliability_lab():
 
                 st.write("**Your Assessment:**")
 
-                assessment = st.selectbox(
+                st.selectbox(
                     "How accurate is this answer?",
-                    [
-                        "Not reviewed",
-                        "Correct",
-                        "Partially correct",
-                        "Incorrect",
-                        "Not applicable"
-                    ],
-                    index=[
-                        "Not reviewed",
-                        "Correct",
-                        "Partially correct",
-                        "Incorrect",
-                        "Not applicable"
-                    ].index(result.get("human_assessment", "Not reviewed")),
-                    key=f"assessment_{result['id']}"
+                    assessment_options,
+                    index=assessment_options.index(current_assessment),
+                    key=f"assessment_{question_id}",
+                    on_change=update_human_assessment,
+                    args=(question_id,)
                 )
-
-                result["human_assessment"] = assessment
-
-        # Persist updated assessments after widget interaction
-        st.session_state["reliability_results"] = results
 
         # Human evaluation statistics
         reviewed = [
