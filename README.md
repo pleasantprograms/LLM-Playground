@@ -205,7 +205,7 @@ Through the four labs, this project explores:
 
 **Priyanshu Nanda**
 
-B.Tech in Electrical Engineering  
+Bachelor's of Technology in Electrical Engineering  
 National Institute of Technology, Rourkela
 
 [GitHub](https://github.com/pleasantprograms)
