@@ -1,0 +1,43 @@
+import streamlit as st
+
+from modules.tokenizer import render_tokenizer_lab
+
+st.set_page_config(
+    page_title="LLM Playground",
+    page_icon="🧠",
+    layout="wide"
+)
+
+st.title("🧠 LLM Playground")
+
+st.markdown(
+    "An interactive laboratory for understanding "
+    "Large Language Models."
+)
+
+st.sidebar.title("Navigation")
+
+page = st.sidebar.radio(
+    "Explore",
+    [
+        "Tokenizer Lab",
+        "Embedding Lab",
+        "Generation Lab",
+        "Reliability Lab"
+    ]
+)
+
+if page == "Tokenizer Lab":
+    render_tokenizer_lab()
+
+elif page == "Embedding Lab":
+    st.header("Embedding Lab")
+    st.info("Coming soon!")
+
+elif page == "Generation Lab":
+    st.header("Generation Lab")
+    st.info("Coming soon!")
+
+elif page == "Reliability Lab":
+    st.header("Reliability Lab")
+    st.info("Coming soon!")
