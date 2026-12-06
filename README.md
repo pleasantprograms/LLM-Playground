@@ -4,6 +4,8 @@ An interactive, hands-on laboratory for exploring the fundamental concepts behin
 
 Built using Python, Streamlit, Hugging Face Transformers, and Sentence Transformers.
 
+**🚀 [Live Demo](https://llm-playground-sim.streamlit.app/)** | **📂 [GitHub Repository](https://github.com/pleasantprograms/LLM-Playground)**
+
 ## 🚀 Overview
 
 LLM Playground is an interactive application designed to make core LLM concepts easier to understand through practical experimentation.
@@ -13,17 +15,21 @@ Instead of treating language models as black boxes, the application provides fou
 ## 📸 Application Screenshots
 
 ### Tokenizer Lab
+
 ![Tokenizer Lab](screenshots/tokenizer.png)
 
 ### Embedding Lab
+
 ![Embedding Lab](screenshots/embeddings.png)
 
 ![Similarity Matrix](screenshots/similarity-matrix.png)
 
 ### Generation Lab
+
 ![Generation Lab](screenshots/generation.png)
 
 ### Reliability Lab
+
 ![Evaluation Dataset](screenshots/reliability-dataset.png)
 
 ![Evaluation Results](screenshots/reliability-results.png)
@@ -145,11 +151,13 @@ python -m venv venv
 Activate it:
 
 **Windows (PowerShell):**
+
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
 **Linux / macOS:**
+
 ```bash
 source venv/bin/activate
 ```
@@ -205,7 +213,7 @@ Through the four labs, this project explores:
 
 **Priyanshu Nanda**
 
-Bachelor's of Technology in Electrical Engineering  
+Bachelor of Technology in Electrical Engineering  
 National Institute of Technology, Rourkela
 
 [GitHub](https://github.com/pleasantprograms)
